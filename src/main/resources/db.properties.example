@@ -1,0 +1,3 @@
+url=jdbc:mysql://localhost:3306/cinema_db
+user=root
+password=YOUR_PASSWORD
