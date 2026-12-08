@@ -10,6 +10,47 @@ It manages movies, showtimes, seats and bookings, and books tickets inside a sin
 - A transaction with commit / rollback (`BookingService`)
 - Database rules that protect the data: UNIQUE seat per showtime, composite foreign keys (seat must belong to the showtime's hall), trigger against overlapping showtimes
 
+## Demo
+
+Console session (customer books two seats, then cancels):
+
+```
+Connected to the database.
+Your email: sara@mail.com
+Welcome, Sara (CUSTOMER)
+
+===== Cinema =====
+1) List movies
+2) Search movies
+3) List showtimes
+4) Available seats of a showtime
+5) Book seats
+6) My tickets
+7) Cancel a booking
+0) Exit
+Choose: 3
+[1] Inception | Hall 1 | 2026-12-10 18:00 | base price 120.00
+[2] The Dark Knight | Hall 1 | 2026-12-10 21:00 | base price 120.00
+[3] Inception | Hall 2 | 2026-12-11 19:00 | base price 100.00
+
+Choose: 5
+Showtime id: 1
+seat id 2 -> A2 (Standard) price 120.00
+seat id 3 -> A3 (Standard) price 120.00
+seat id 5 -> B2 (VIP) price 180.00
+seat id 6 -> B3 (VIP) price 180.00
+Seat ids separated by comma (example 2,3): 2,3
+Booking confirmed! Booking id = 2
+
+Choose: 6
+Booking 2 [CONFIRMED] Inception | 2026-12-10 18:00 | seat A2 | 120.00
+Booking 2 [CONFIRMED] Inception | 2026-12-10 18:00 | seat A3 | 120.00
+
+Choose: 7
+Booking id to cancel: 2
+Booking cancelled. Seats are free again and the payment is refunded.
+```
+
 ## Requirements
 - Java 17+
 - VS Code with the Extension Pack for Java (or any Java IDE)
@@ -43,6 +84,12 @@ src/main/java/com/cinema
  └── service/             BookingService (transactions), BookingException
 sql/cinema_db.sql         schema, views, triggers, sample data
 ```
+
+## Notes and limitations
+- **Login is by email only, with no password.** This is a console demo: anyone who types `admin@cinema.com` gets admin rights. Real authentication (hashed passwords, Spring Security) is planned for the Spring Boot version.
+- The payment is simulated: a booking is marked `PAID` and `CONFIRMED` immediately.
+- Past showtimes are not blocked from booking yet.
+- `password_hash` values in the sample data are fake placeholders.
 
 ## Next step
 Rebuild the same project with Spring Boot and Spring Data JPA, and compare how much code disappears.
